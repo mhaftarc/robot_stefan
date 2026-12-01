@@ -13,7 +13,7 @@
 #define CH_RIGHT LEDC_CHANNEL_1
 #define PWM_TIMER LEDC_TIMER_0
 
-// one motor: direction pins + pwm channel, v in -1..1
+
 static void set_one(
     int in1,
     int in2,
@@ -21,13 +21,31 @@ static void set_one(
     float v
 )
 {
-    // TODO: clamp v to -1..1
+   if(v > 1.0f){
+    v = 1.0f;
+   }
+   if(v < -1.0f){
+    v = -1.0f;
+   }
 
-    // TODO: direction from sign of v (in1/in2)
+   if(v > 0){
+    gpio_set_level(in1, 1); 
+    gpio_set_level(in2, 0); 
+   } else if(v < 0){
+    gpio_set_level(in1, 0); 
+    gpio_set_level(in2, 1); 
+    v = -v;
+   }else{
+    gpio_set_level(in2, 0); 
+    gpio_set_level(in1, 0); 
+   }
 
-    // TODO: duty = |v| * MAX_DUTY
+   uint16_t duty = v * MAX_DUTY;
 
-    // TODO: set duty + update duty
+
+   ledc_set_duty(PWM_MODE, ch, duty);
+   ledc_update_duty(PWM_MODE, ch);
+
 }
 
 esp_err_t motor_init(void)
@@ -100,16 +118,17 @@ void motor_set(
     motor_cmd_t cmd
 )
 {
-    // TODO: STBY high
+    gpio_set_level(PIN_MOTOR_STBY, 1); 
 
-    // TODO: set_one for left and right
+
+     set_one(PIN_MOTOR_AIN1, PIN_MOTOR_AIN2, CH_LEFT, cmd.left);
+    set_one(PIN_MOTOR_BIN1, PIN_MOTOR_BIN2, CH_RIGHT, cmd.right);
 }
 
-void motor_stop(
-    void
-)
+void motor_stop()
 {
-    // TODO: both motors to 0
+    set_one(PIN_MOTOR_AIN1, PIN_MOTOR_AIN2, CH_LEFT, 0);
+    set_one(PIN_MOTOR_BIN1, PIN_MOTOR_BIN2, CH_RIGHT, 0);
 
-    // TODO: STBY low
+    gpio_set_level(PIN_MOTOR_STBY, 0); 
 }
