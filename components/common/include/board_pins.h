@@ -9,8 +9,8 @@
 #define PIN_MOTOR_AIN1  26
 #define PIN_MOTOR_AIN2  27
 #define PIN_MOTOR_PWMB  32   // right motor speed
-#define PIN_MOTOR_BIN1  33
-#define PIN_MOTOR_BIN2  14
+#define PIN_MOTOR_BIN1  14
+#define PIN_MOTOR_BIN2  33
 #define PIN_MOTOR_STBY  13   // LOW = motors off
 
 // HC-SR04, echo goes through 3x 1k divider
