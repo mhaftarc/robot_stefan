@@ -28,6 +28,17 @@ motor_cmd_t autonomy_step(
     float dt_s
 );
 
+// starting values for the params (the app can change them later)
+autonomy_params_t autonomy_default_params(
+    void
+);
+
+// last line position error, -1 .. 1 (minus = line on the left, plus = on the right)
+// for telemetry, also holds the last value while the line is lost
+float autonomy_line_error(
+    void
+);
+
 #ifdef __cplusplus
 }
 #endif
